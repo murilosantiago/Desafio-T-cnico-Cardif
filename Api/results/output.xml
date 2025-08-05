@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.13.5 on win32)" generated="2025-08-05T00:43:53.177868" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="C:\Users\muril\OneDrive\Área de Trabalho\Desafio Técnico Cardiff - Murilo Santiago\Api\tests">
+<suite id="s1-s1" name="Api" source="C:\Users\muril\OneDrive\Área de Trabalho\Desafio Técnico Cardiff - Murilo Santiago\Api\tests\api">
+<suite id="s1-s1-s1" name="Test Cases" source="C:\Users\muril\OneDrive\Área de Trabalho\Desafio Técnico Cardiff - Murilo Santiago\Api\tests\api\test_cases.robot">
+<test id="s1-s1-s1-t1" name="Autenticacao Incorreta - Com Campos Vazios" line="13">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-08-05T00:43:53.881700" level="INFO">Creating Session using : alias=reqres, url=https://reqres.in, headers={'x-api-key': 'reqres-free-v1', 'Content-Type': 'application/json'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>reqres</arg>
+<arg>${BASE_URL}</arg>
+<arg>headers=${HEADERS}</arg>
+<arg>verify=${VERIFY}</arg>
+<arg>disable_warnings=True</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-08-05T00:43:53.879470" elapsed="0.002543"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-05T00:43:53.882814" level="INFO">${payload} = {'email': '', 'password': ''}</msg>
+<var>${payload}</var>
+<arg>email=</arg>
+<arg>password=</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-05T00:43:53.882390" elapsed="0.000461"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-08-05T00:43:54.481790" level="INFO">POST Request : url=https://reqres.in/api/login 
+ path_url=/api/login 
+ headers={'User-Agent': 'python-requests/2.32.4', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'x-api-key': 'reqres-free-v1', 'Content-Type': 'application/json', 'Content-Length': '29'} 
+ body=b'{"email": "", "password": ""}' 
+ </msg>
+<msg time="2025-08-05T00:43:54.481905" level="INFO">POST Response : url=https://reqres.in/api/login 
+ status=400, reason=Bad Request 
+ headers={'Date': 'Tue, 05 Aug 2025 03:43:53 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '37', 'Connection': 'keep-alive', 'CF-RAY': '96a34af8beb6a4f2-MIA', 'Access-Control-Allow-Origin': '*', 'Etag': 'W/"25-Ik70kof1lbc973ShN5FoVPxYn7A"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Ratelimit-Limit': '100', 'Ratelimit-Policy': '100;w=60', 'Ratelimit-Remaining': '98', 'Ratelimit-Reset': '60', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=1VHIhRhmJroOL4HHKoO31a%2FM%2FB0jaDv9KXsQkhIWlDI%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1754365433"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=1VHIhRhmJroOL4HHKoO31a%2FM%2FB0jaDv9KXsQkhIWlDI%3D&amp;sid=c4c9725f-1ab0-44d8-820f-430df2718e11&amp;ts=1754365433"', 'Via': '1.1 heroku-router', 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'X-Request-Id': '77e9750d-d8a3-49c4-bb31-d7e55da7d385', 'X-Xss-Protection': '1; mode=block', 'cf-cache-status': 'DYNAMIC', 'Server': 'cloudflare', 'server-timing': 'cfL4;desc="?proto=TCP&amp;rtt=139993&amp;min_rtt=136884&amp;rtt_var=41642&amp;sent=5&amp;recv=7&amp;lost=0&amp;retrans=0&amp;sent_bytes=2832&amp;recv_bytes=899&amp;delivery_rate=27743&amp;cwnd=252&amp;unsent_bytes=0&amp;cid=dc1912b120c1dac2&amp;ts=277&amp;x=0"'} 
+ body={"error":"Missing email or username"} 
+ </msg>
+<msg time="2025-08-05T00:43:54.482053" level="INFO">${response} = &lt;Response [400]&gt;</msg>
+<var>${response}</var>
+<arg>reqres</arg>
+<arg>/api/login</arg>
+<arg>json=${payload}</arg>
+<arg>expected_status=anything</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-08-05T00:43:53.882985" elapsed="0.599089"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-05T00:43:54.482615" level="INFO">{"error":"Missing email or username"}</msg>
+<arg>${response.text}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-05T00:43:54.482216" elapsed="0.000449"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2025-08-05T00:43:54.483237" level="INFO">${json_response} = {'error': 'Missing email or username'}</msg>
+<var>${json_response}</var>
+<arg>json.loads('''${response.text}''')</arg>
+<arg>json</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2025-08-05T00:43:54.482768" elapsed="0.000495"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${json_response['error']}</arg>
+<arg>Missing email or username</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-08-05T00:43:54.483947" elapsed="0.000330"/>
+</kw>
+<arg>${response.status_code} == 400</arg>
+<arg>Should Be Equal</arg>
+<arg>${json_response['error']}</arg>
+<arg>Missing email or username</arg>
+<arg>ELSE IF</arg>
+<arg>${response.status_code} == 500</arg>
+<arg>Should Contain</arg>
+<arg>${json_response['message']}</arg>
+<arg>Something went wrong</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>Status code ${response.status_code} not expected. Response: ${response.text}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-08-05T00:43:54.483366" elapsed="0.000960"/>
+</kw>
+<status status="PASS" start="2025-08-05T00:43:53.878269" elapsed="0.606184"/>
+</test>
+<test id="s1-s1-s1-t2" name="Criação de Novo Usuário" line="27">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-08-05T00:43:54.485736" level="INFO">Creating Session using : alias=reqres, url=https://reqres.in, headers={'x-api-key': 'reqres-free-v1', 'Content-Type': 'application/json'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>reqres</arg>
+<arg>${BASE_URL}</arg>
+<arg>headers=${HEADERS}</arg>
+<arg>verify=${VERIFY}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-08-05T00:43:54.485411" elapsed="0.000462"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-05T00:43:54.486127" level="INFO">${payload} = {'name': 'Murilo', 'job': 'QA'}</msg>
+<var>${payload}</var>
+<arg>name=Murilo</arg>
+<arg>job=QA</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-05T00:43:54.485974" elapsed="0.000171"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-08-05T00:43:55.039548" level="INFO">POST Request : url=https://reqres.in/api/users 
+ path_url=/api/users 
+ headers={'User-Agent': 'python-requests/2.32.4', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'x-api-key': 'reqres-free-v1', 'Content-Type': 'application/json', 'Content-Length': '31'} 
+ body=b'{"name": "Murilo", "job": "QA"}' 
+ </msg>
+<msg time="2025-08-05T00:43:55.039715" level="INFO">POST Response : url=https://reqres.in/api/users 
+ status=201, reason=Created 
+ headers={'Date': 'Tue, 05 Aug 2025 03:43:54 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '78', 'Connection': 'keep-alive', 'CF-RAY': '96a34afc4a667473-MIA', 'Access-Control-Allow-Origin': '*', 'Etag': 'W/"4e-3SSVMnrAkES11xDB5gi3tYPm/Wg"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Ratelimit-Limit': '100', 'Ratelimit-Policy': '100;w=60', 'Ratelimit-Remaining': '96', 'Ratelimit-Reset': '60', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=I2trGfCN9bRgnO%2BPJaR6O975WKA3UPwduWKULdKZusI%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1754365434"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=I2trGfCN9bRgnO%2BPJaR6O975WKA3UPwduWKULdKZusI%3D&amp;sid=c4c9725f-1ab0-44d8-820f-430df2718e11&amp;ts=1754365434"', 'Via': '1.1 heroku-router', 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'X-Request-Id': '0c5f68b1-c1ee-e6b6-51cb-2d0ead14dc2d', 'X-Xss-Protection': '1; mode=block', 'cf-cache-status': 'DYNAMIC', 'Server': 'cloudflare', 'server-timing': 'cfL4;desc="?proto=TCP&amp;rtt=129875&amp;min_rtt=129452&amp;rtt_var=49390&amp;sent=6&amp;recv=7&amp;lost=0&amp;retrans=0&amp;sent_bytes=2832&amp;recv_bytes=901&amp;delivery_rate=30714&amp;cwnd=252&amp;unsent_bytes=0&amp;cid=b8797da34cc42eb5&amp;ts=259&amp;x=0"'} 
+ body={"name":"Murilo","job":"QA","id":"821","createdAt":"2025-08-05T03:43:54.360Z"} 
+ </msg>
+<msg time="2025-08-05T00:43:55.040113" level="INFO">${response} = &lt;Response [201]&gt;</msg>
+<var>${response}</var>
+<arg>reqres</arg>
+<arg>/api/users</arg>
+<arg>json=${payload}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-08-05T00:43:54.486220" elapsed="0.553946"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-08-05T00:43:55.041003" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${response.status_code}</arg>
+<arg>201</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-08-05T00:43:55.040411" elapsed="0.000675"/>
+</kw>
+<kw name="Log Response" owner="custom_keywords">
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-05T00:43:55.042216" level="INFO">Response: {"name":"Murilo","job":"QA","id":"821","createdAt":"2025-08-05T03:43:54.360Z"}</msg>
+<arg>Response: ${response}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-05T00:43:55.042076" elapsed="0.000188"/>
+</kw>
+<arg>${response.text}</arg>
+<status status="PASS" start="2025-08-05T00:43:55.041375" elapsed="0.000958"/>
+</kw>
+<status status="PASS" start="2025-08-05T00:43:54.484671" elapsed="0.557789"/>
+</test>
+<test id="s1-s1-s1-t3" name="Atualização de Usuário" line="34">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-08-05T00:43:55.043386" level="INFO">Creating Session using : alias=reqres, url=https://reqres.in, headers={'x-api-key': 'reqres-free-v1', 'Content-Type': 'application/json'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>reqres</arg>
+<arg>${BASE_URL}</arg>
+<arg>headers=${HEADERS}</arg>
+<arg>verify=${VERIFY}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-08-05T00:43:55.043035" elapsed="0.000536"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-05T00:43:55.043932" level="INFO">${payload} = {'name': 'Murilo Atualizado', 'job': 'QA Senior'}</msg>
+<var>${payload}</var>
+<arg>name=Murilo Atualizado</arg>
+<arg>job=QA Senior</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-05T00:43:55.043719" elapsed="0.000242"/>
+</kw>
+<kw name="PUT On Session" owner="RequestsLibrary">
+<msg time="2025-08-05T00:43:55.690661" level="INFO">PUT Request : url=https://reqres.in/api/users/2 
+ path_url=/api/users/2 
+ headers={'User-Agent': 'python-requests/2.32.4', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'x-api-key': 'reqres-free-v1', 'Content-Type': 'application/json', 'Content-Length': '49'} 
+ body=b'{"name": "Murilo Atualizado", "job": "QA Senior"}' 
+ </msg>
+<msg time="2025-08-05T00:43:55.690826" level="INFO">PUT Response : url=https://reqres.in/api/users/2 
+ status=200, reason=OK 
+ headers={'Date': 'Tue, 05 Aug 2025 03:43:55 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Content-Encoding': 'gzip', 'Access-Control-Allow-Origin': '*', 'Etag': 'W/"55-r8rJ6N/BnjnWE7EoGzXP7cGG1C8"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Ratelimit-Limit': '100', 'Ratelimit-Policy': '100;w=60', 'Ratelimit-Remaining': '94', 'Ratelimit-Reset': '59', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=gYVZvBxBnWjJG%2FMpV2z84KFdIaEtBqrZaohjNW6EYD8%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1754365435"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=gYVZvBxBnWjJG%2FMpV2z84KFdIaEtBqrZaohjNW6EYD8%3D&amp;sid=c4c9725f-1ab0-44d8-820f-430df2718e11&amp;ts=1754365435"', 'Via': '1.1 heroku-router', 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'X-Request-Id': '0d0c2401-c0fd-e7a2-96f6-4d09fdeaf0fc', 'X-Xss-Protection': '1; mode=block', 'cf-cache-status': 'DYNAMIC', 'Vary': 'Accept-Encoding', 'Server': 'cloudflare', 'CF-RAY': '96a34affbc8074ca-MIA', 'server-timing': 'cfL4;desc="?proto=TCP&amp;rtt=131876&amp;min_rtt=131581&amp;rtt_var=49933&amp;sent=6&amp;recv=7&amp;lost=0&amp;retrans=0&amp;sent_bytes=2831&amp;recv_bytes=920&amp;delivery_rate=30460&amp;cwnd=252&amp;unsent_bytes=0&amp;cid=ece9570a13a09000&amp;ts=355&amp;x=0"'} 
+ body={"name":"Murilo Atualizado","job":"QA Senior","updatedAt":"2025-08-05T03:43:55.008Z"} 
+ </msg>
+<msg time="2025-08-05T00:43:55.691051" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>reqres</arg>
+<arg>/api/users/2</arg>
+<arg>json=${payload}</arg>
+<doc>Sends a PUT request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-08-05T00:43:55.044069" elapsed="0.647015"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-08-05T00:43:55.691884" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-08-05T00:43:55.691296" elapsed="0.000669"/>
+</kw>
+<kw name="Log Response" owner="custom_keywords">
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-05T00:43:55.693413" level="INFO">Response: {"name":"Murilo Atualizado","job":"QA Senior","updatedAt":"2025-08-05T03:43:55.008Z"}</msg>
+<arg>Response: ${response}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-05T00:43:55.693188" elapsed="0.000310"/>
+</kw>
+<arg>${response.text}</arg>
+<status status="PASS" start="2025-08-05T00:43:55.692267" elapsed="0.001371"/>
+</kw>
+<status status="PASS" start="2025-08-05T00:43:55.042726" elapsed="0.651082"/>
+</test>
+<test id="s1-s1-s1-t4" name="Busca de Usuário Único" line="41">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-08-05T00:43:55.695492" level="INFO">Creating Session using : alias=reqres, url=https://reqres.in, headers={'x-api-key': 'reqres-free-v1', 'Content-Type': 'application/json'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>reqres</arg>
+<arg>${BASE_URL}</arg>
+<arg>headers=${HEADERS}</arg>
+<arg>verify=${VERIFY}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-08-05T00:43:55.694842" elapsed="0.000941"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2025-08-05T00:43:56.180305" level="INFO">GET Request : url=https://reqres.in/api/users/2 
+ path_url=/api/users/2 
+ headers={'User-Agent': 'python-requests/2.32.4', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'x-api-key': 'reqres-free-v1', 'Content-Type': 'application/json'} 
+ body=None 
+ </msg>
+<msg time="2025-08-05T00:43:56.180418" level="INFO">GET Response : url=https://reqres.in/api/users/2 
+ status=200, reason=OK 
+ headers={'Date': 'Tue, 05 Aug 2025 03:43:55 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Content-Encoding': 'gzip', 'Access-Control-Allow-Origin': '*', 'etag': 'W/"152-ApQgGHL6RKwaebFlrPCYPBO1xHg"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Ratelimit-Limit': '100', 'Ratelimit-Policy': '100;w=60', 'Ratelimit-Remaining': '98', 'Ratelimit-Reset': '60', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=ESZ1XTD0RCs43SidML6bjh%2BP96CoP9iFOgqjSkL%2Biak%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1754339757"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=ESZ1XTD0RCs43SidML6bjh%2BP96CoP9iFOgqjSkL%2Biak%3D&amp;sid=c4c9725f-1ab0-44d8-820f-430df2718e11&amp;ts=1754339757"', 'Via': '1.1 heroku-router', 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'X-Request-Id': '93d608a7-b394-b3d6-09de-a763bae92a08', 'X-Xss-Protection': '1; mode=block', 'Age': '1358', 'Cache-Control': 'max-age=14400', 'cf-cache-status': 'HIT', 'Vary': 'Accept-Encoding', 'Server': 'cloudflare', 'CF-RAY': '96a34b03e8805c75-MIA', 'server-timing': 'cfL4;desc="?proto=TCP&amp;rtt=130862&amp;min_rtt=130177&amp;rtt_var=37823&amp;sent=5&amp;recv=6&amp;lost=0&amp;retrans=0&amp;sent_bytes=2831&amp;recv_bytes=829&amp;delivery_rate=30577&amp;cwnd=252&amp;unsent_bytes=0&amp;cid=4b4b6d229c038f52&amp;ts=176&amp;x=0"'} 
+ body={"data":{"id":2,"email":"janet.weaver@reqres.in","first_name":"Janet","last_name":"Weaver","avatar":"https://reqres.in/img/faces/2-image.jpg"},"support":{"url":"https://contentcaddy.io?utm_source=reqres&amp;utm_medium=json&amp;utm_campaign=referral","text":"Tired of writing endless social media content? Let Content Caddy generate it for you."}} 
+ </msg>
+<msg time="2025-08-05T00:43:56.180701" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>reqres</arg>
+<arg>/api/users/2</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-08-05T00:43:55.696009" elapsed="0.484720"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-08-05T00:43:56.181340" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-08-05T00:43:56.180906" elapsed="0.000488"/>
+</kw>
+<kw name="Log Response" owner="custom_keywords">
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-05T00:43:56.182118" level="INFO">Response: {"data":{"id":2,"email":"janet.weaver@reqres.in","first_name":"Janet","last_name":"Weaver","avatar":"https://reqres.in/img/faces/2-image.jpg"},"support":{"url":"https://contentcaddy.io?utm_source=reqres&amp;utm_medium=json&amp;utm_campaign=referral","text":"Tired of writing endless social media content? Let Content Caddy generate it for you."}}</msg>
+<arg>Response: ${response}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-05T00:43:56.182015" elapsed="0.000142"/>
+</kw>
+<arg>${response.text}</arg>
+<status status="PASS" start="2025-08-05T00:43:56.181534" elapsed="0.000670"/>
+</kw>
+<status status="PASS" start="2025-08-05T00:43:55.694212" elapsed="0.488075"/>
+</test>
+<test id="s1-s1-s1-t5" name="Exclusão de Usuário" line="47">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-08-05T00:43:56.183124" level="INFO">Creating Session using : alias=reqres, url=https://reqres.in, headers={'x-api-key': 'reqres-free-v1', 'Content-Type': 'application/json'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>reqres</arg>
+<arg>${BASE_URL}</arg>
+<arg>headers=${HEADERS}</arg>
+<arg>verify=${VERIFY}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-08-05T00:43:56.182771" elapsed="0.000525"/>
+</kw>
+<kw name="DELETE On Session" owner="RequestsLibrary">
+<msg time="2025-08-05T00:43:56.820857" level="INFO">DELETE Request : url=https://reqres.in/api/users/2 
+ path_url=/api/users/2 
+ headers={'User-Agent': 'python-requests/2.32.4', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'x-api-key': 'reqres-free-v1', 'Content-Type': 'application/json', 'Content-Length': '0'} 
+ body=None 
+ </msg>
+<msg time="2025-08-05T00:43:56.820992" level="INFO">DELETE Response : url=https://reqres.in/api/users/2 
+ status=204, reason=No Content 
+ headers={'Date': 'Tue, 05 Aug 2025 03:43:56 GMT', 'Connection': 'keep-alive', 'CF-RAY': '96a34b06ed2c571f-MIA', 'Access-Control-Allow-Origin': '*', 'Etag': 'W/"2-vyGp6PvFo4RvsFtPoIWeCReyIC8"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Ratelimit-Limit': '100', 'Ratelimit-Policy': '100;w=60', 'Ratelimit-Remaining': '92', 'Ratelimit-Reset': '58', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=%2BuYmfE06urDIggsN2nw1SKvkhZIZOfbja8T8VNiwFQE%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1754365436"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=%2BuYmfE06urDIggsN2nw1SKvkhZIZOfbja8T8VNiwFQE%3D&amp;sid=c4c9725f-1ab0-44d8-820f-430df2718e11&amp;ts=1754365436"', 'Via': '1.1 heroku-router', 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'X-Request-Id': 'bc030ba9-f31a-804c-9d6d-f2dc5c12e3c0', 'X-Xss-Protection': '1; mode=block', 'cf-cache-status': 'DYNAMIC', 'Server': 'cloudflare', 'server-timing': 'cfL4;desc="?proto=TCP&amp;rtt=127385&amp;min_rtt=126662&amp;rtt_var=48944&amp;sent=6&amp;recv=6&amp;lost=0&amp;retrans=0&amp;sent_bytes=2832&amp;recv_bytes=851&amp;delivery_rate=30805&amp;cwnd=252&amp;unsent_bytes=0&amp;cid=5d3e270005509f2a&amp;ts=342&amp;x=0"'} 
+ body=None 
+ </msg>
+<msg time="2025-08-05T00:43:56.821163" level="INFO">${response} = &lt;Response [204]&gt;</msg>
+<var>${response}</var>
+<arg>reqres</arg>
+<arg>/api/users/2</arg>
+<doc>Sends a DELETE request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-08-05T00:43:56.183410" elapsed="0.637785"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-08-05T00:43:56.821969" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${response.status_code}</arg>
+<arg>204</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-08-05T00:43:56.821375" elapsed="0.000690"/>
+</kw>
+<kw name="Log Response" owner="custom_keywords">
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-05T00:43:56.823258" level="INFO">Response: 204</msg>
+<arg>Response: ${response}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-05T00:43:56.822994" elapsed="0.000353"/>
+</kw>
+<arg>${response.status_code}</arg>
+<status status="PASS" start="2025-08-05T00:43:56.822276" elapsed="0.001185"/>
+</kw>
+<status status="PASS" start="2025-08-05T00:43:56.182481" elapsed="0.641187"/>
+</test>
+<status status="PASS" start="2025-08-05T00:43:53.231263" elapsed="3.593200"/>
+</suite>
+<status status="PASS" start="2025-08-05T00:43:53.229603" elapsed="3.595953"/>
+</suite>
+<status status="PASS" start="2025-08-05T00:43:53.180974" elapsed="3.645388"/>
+</suite>
+<statistics>
+<total>
+<stat pass="5" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Tests" id="s1" pass="5" fail="0" skip="0">Tests</stat>
+<stat name="Api" id="s1-s1" pass="5" fail="0" skip="0">Tests.Api</stat>
+<stat name="Test Cases" id="s1-s1-s1" pass="5" fail="0" skip="0">Tests.Api.Test Cases</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

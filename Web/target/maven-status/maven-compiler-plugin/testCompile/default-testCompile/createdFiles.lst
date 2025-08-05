@@ -1,0 +1,9 @@
+stepdefinitions\CadastroSteps.class
+utils\DataGenerator.class
+stepdefinitions\LoginSteps.class
+stepdefinitions\CompraSteps.class
+stepdefinitions\InclusaoSteps.class
+stepdefinitions\DeleteSteps.class
+runner\TestRunner.class
+stepdefinitions\BuscaSteps.class
+utils\DriverManager.class
